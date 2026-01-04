@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environments | IRA FORCE Developer Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-custom.css">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 4L6 12v16l14 8 14-8V12L20 4z" fill="url(#shield-gradient)" stroke="#13B5EA" stroke-width="1.5"/>
+                        <path d="M20 10l-2.5 5-5.5.8 4 3.9-.95 5.3L20 22.5l4.95 2.5-.95-5.3 4-3.9-5.5-.8L20 10z" fill="#E8E8E8"/>
+                        <path d="M14 28l6-4 6 4" stroke="#13B5EA" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 30l8-5 8 5" stroke="#13B5EA" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                        <defs>
+                            <linearGradient id="shield-gradient" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#13B5EA"/>
+                                <stop offset="100%" stop-color="#003594"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">IRA <span class="highlight">FORCE</span></span>
+                <span class="logo-badge">DOCS</span>
+            </a>
+        </div>
+        <div class="nav-center">
+            <div class="search-container">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+                <kbd class="search-shortcut">⌘K</kbd>
+            </div>
+        </div>
+        <div class="nav-right">
+            <a href="changelog.html" class="nav-link">Changelog</a>
+            <a href="https://github.com/iraforce" class="nav-link github-link" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                    </svg>
+                    Getting Started
+                </h3>
+                <ul class="sidebar-links">
+                    <li><a href="../index.html">Introduction</a></li>
+                    <li><a href="quickstart.html">Quick Start Guide</a></li>
+                    <li><a href="architecture.html">System Architecture</a></li>
+                    <li><a href="environments.html" class="active">Environments</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                    API Reference
+                </h3>
+                <ul class="sidebar-links">
+                    <li><a href="api-overview.html">Overview</a></li>
+                    <li><a href="api-authentication.html">Authentication</a></li>
+                    <li><a href="api-employees.html">Employees API</a></li>
+                    <li><a href="api-scheduling.html">Scheduling API</a></li>
+                    <li><a href="api-attendance.html">Attendance API</a></li>
+                    <li><a href="api-incidents.html">Incidents API</a></li>
+                    <li><a href="api-webhooks.html">Webhooks</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+                    </svg>
+                    Configuration
+                </h3>
+                <ul class="sidebar-links">
+                    <li><a href="config-database.html">Database Setup</a></li>
+                    <li><a href="config-redis.html">Redis Configuration</a></li>
+                    <li><a href="config-env.html">Environment Variables</a></li>
+                    <li><a href="config-docker.html">Docker Setup</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/>
+                    </svg>
+                    Guides
+                </h3>
+                <ul class="sidebar-links">
+                    <li><a href="guide-deployment.html">Deployment Guide</a></li>
+                    <li><a href="guide-testing.html">Testing Strategy</a></li>
+                    <li><a href="guide-mobile.html">Mobile Development</a></li>
+                    <li><a href="guide-soc.html">SOC Integration</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/>
+                    </svg>
+                    Internal Tools
+                </h3>
+                <ul class="sidebar-links">
+                    <li><a href="https://grafana.iraforce.cloud" target="_blank">Grafana <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                    <li><a href="https://github.com/iraforce" target="_blank">GitHub <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                    <li><a href="https://jenkins.iraforce.cloud" target="_blank">Jenkins CI <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                    <li><a href="https://sentry.iraforce.cloud" target="_blank">Sentry <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                    <li><a href="https://argocd.iraforce.cloud" target="_blank">ArgoCD <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                    <li><a href="https://jira.iraforce.cloud" target="_blank">Jira <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                    <li><a href="https://swagger.iraforce.cloud" target="_blank">Swagger UI <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                    <li><a href="https://postgres.iraforce.cloud" target="_blank">pgAdmin <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor" width="12" height="12"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="content-header">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Docs</a>
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    <a href="environments.html">Getting Started</a>
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>Environments</span>
+                </div>
+                <span class="version-badge">v2.4.0</span>
+            </div>
+
+            <article class="doc-content">
+                <h1>Environments</h1>
+                <p class="lead">IRA FORCE runs in multiple environments for development, testing, staging, and production. Each environment is isolated and configured for its specific purpose.</p>
+
+                <section id="overview">
+                    <h2>Environment Overview</h2>
+                    
+                    <div class="env-cards">
+                        <div class="env-card development">
+                            <div class="env-header">
+                                <span class="env-icon">🛠️</span>
+                                <div>
+                                    <h3>Development</h3>
+                                    <span class="env-badge development">LOCAL</span>
+                                </div>
+                            </div>
+                            <p>Local development environment running on your machine with Docker Compose.</p>
+                            <div class="env-urls">
+                                <div class="url-item">
+                                    <span class="url-label">API</span>
+                                    <code>http://localhost:3000</code>
+                                </div>
+                                <div class="url-item">
+                                    <span class="url-label">Web</span>
+                                    <code>http://localhost:5173</code>
+                                </div>
+                                <div class="url-item">
+                                    <span class="url-label">DB</span>
+                                    <code>localhost:5432</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="env-card staging">
+                            <div class="env-header">
+                                <span class="env-icon">🧪</span>
+                                <div>
+                                    <h3>Staging</h3>
+                                    <span class="env-badge staging">STAGING</span>
+                                </div>
+                            </div>
+                            <p>Pre-production environment mirroring production. Used for QA and UAT testing.</p>
+                            <div class="env-urls">
+                                <div class="url-item">
+                                    <span class="url-label">API</span>
+                                    <code>https://api.staging.iraforce.cloud</code>
+                                </div>
+                                <div class="url-item">
+                                    <span class="url-label">Web</span>
+                                    <code>https://app.staging.iraforce.cloud</code>
+                                </div>
+                                <div class="url-item">
+                                    <span class="url-label">Region</span>
+                                    <code>us-east-1</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="env-card production">
+                            <div class="env-header">
+                                <span class="env-icon">🚀</span>
+                                <div>
+                                    <h3>Production</h3>
+                                    <span class="env-badge production">PRODUCTION</span>
+                                </div>
+                            </div>
+                            <p>Live production environment serving real customers across multiple regions.</p>
+                            <div class="env-urls">
+                                <div class="url-item">
+                                    <span class="url-label">API</span>
+                                    <code>https://api.iraforce.cloud</code>
+                                </div>
+                                <div class="url-item">
+                                    <span class="url-label">Web</span>
+                                    <code>https://app.iraforce.cloud</code>
+                                </div>
+                                <div class="url-item">
+                                    <span class="url-label">Regions</span>
+                                    <code>us-east-1, eu-west-1, ap-south-1</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="access">
+                    <h2>Environment Access</h2>
+                    
+                    <div class="callout warning">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        <div>
+                            <strong>Production Access</strong>
+                            <p>Production access requires VPN connection and multi-factor authentication. Contact DevOps for access requests.</p>
+                        </div>
+                    </div>
+
+                    <h3>Access Levels</h3>
+                    <div class="access-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Role</th>
+                                    <th>Development</th>
+                                    <th>Staging</th>
+                                    <th>Production</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Developer</td>
+                                    <td>✅ Full</td>
+                                    <td>✅ Full</td>
+                                    <td>👁️ Read-only logs</td>
+                                </tr>
+                                <tr>
+                                    <td>QA Engineer</td>
+                                    <td>✅ Full</td>
+                                    <td>✅ Full</td>
+                                    <td>❌ No access</td>
+                                </tr>
+                                <tr>
+                                    <td>DevOps</td>
+                                    <td>✅ Full</td>
+                                    <td>✅ Full</td>
+                                    <td>✅ Full</td>
+                                </tr>
+                                <tr>
+                                    <td>Tech Lead</td>
+                                    <td>✅ Full</td>
+                                    <td>✅ Full</td>
+                                    <td>⚡ Deploy + Read</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="configuration">
+                    <h2>Environment Configuration</h2>
+                    <p>Each environment uses different configuration values. Here's how to set up your local <code>.env</code> file:</p>
+
+                    <h3>Development (.env.development)</h3>
+                    <pre><code class="language-bash"># Application
+NODE_ENV=development
+PORT=3000
+LOG_LEVEL=debug
+
+# Database
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/iraforce_dev
+REDIS_URL=redis://localhost:6379
+
+# Authentication
+JWT_SECRET=dev-secret-change-in-production
+JWT_EXPIRES_IN=7d
+
+# External Services (use mocks in dev)
+MOCK_EXTERNAL_SERVICES=true
+
+# Feature Flags
+ENABLE_DEBUG_TOOLS=true
+ENABLE_HOT_RELOAD=true</code></pre>
+
+                    <h3>Staging (.env.staging)</h3>
+                    <pre><code class="language-bash"># Application
+NODE_ENV=staging
+PORT=3000
+LOG_LEVEL=info
+
+# Database (AWS RDS)
+DATABASE_URL=${STAGING_DATABASE_URL}
+REDIS_URL=${STAGING_REDIS_URL}
+
+# Authentication
+JWT_SECRET=${STAGING_JWT_SECRET}
+JWT_EXPIRES_IN=1d
+
+# External Services
+MOCK_EXTERNAL_SERVICES=false
+SENTRY_DSN=${STAGING_SENTRY_DSN}
+
+# Feature Flags
+ENABLE_DEBUG_TOOLS=true
+ENABLE_HOT_RELOAD=false</code></pre>
+
+                    <h3>Production (.env.production)</h3>
+                    <pre><code class="language-bash"># Application
+NODE_ENV=production
+PORT=3000
+LOG_LEVEL=warn
+
+# Database (AWS RDS Multi-AZ)
+DATABASE_URL=${PROD_DATABASE_URL}
+DATABASE_READ_REPLICA_URL=${PROD_DATABASE_READ_URL}
+REDIS_URL=${PROD_REDIS_URL}
+
+# Authentication
+JWT_SECRET=${PROD_JWT_SECRET}
+JWT_EXPIRES_IN=8h
+
+# External Services
+SENTRY_DSN=${PROD_SENTRY_DSN}
+DATADOG_API_KEY=${DATADOG_API_KEY}
+
+# Feature Flags
+ENABLE_DEBUG_TOOLS=false
+ENABLE_HOT_RELOAD=false
+
+# Security
+RATE_LIMIT_ENABLED=true
+CORS_ORIGINS=https://app.iraforce.cloud</code></pre>
+                </section>
+
+                <section id="deployment-flow">
+                    <h2>Deployment Flow</h2>
+                    <p>Code flows through environments via our CI/CD pipeline:</p>
+
+                    <div class="deployment-flow">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Feature Branch</h4>
+                                <p>Developers work on feature branches with local development environment</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Pull Request</h4>
+                                <p>PR triggers CI checks: tests, linting, security scans</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Merge to Main</h4>
+                                <p>Auto-deploys to staging environment</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Release Tag</h4>
+                                <p>Tagged releases deploy to production via ArgoCD</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="database">
+                    <h2>Database Per Environment</h2>
+                    
+                    <div class="db-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Environment</th>
+                                    <th>Database</th>
+                                    <th>Instance Type</th>
+                                    <th>Data</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="env-badge development">Development</span></td>
+                                    <td>PostgreSQL 15 (Docker)</td>
+                                    <td>Local container</td>
+                                    <td>Seed data</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="env-badge staging">Staging</span></td>
+                                    <td>AWS RDS PostgreSQL</td>
+                                    <td>db.t3.medium</td>
+                                    <td>Anonymized production snapshot</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="env-badge production">Production</span></td>
+                                    <td>AWS RDS PostgreSQL Multi-AZ</td>
+                                    <td>db.r6g.xlarge</td>
+                                    <td>Live customer data</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="callout info">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                        </svg>
+                        <div>
+                            <strong>Database Refresh</strong>
+                            <p>Staging database is refreshed weekly with an anonymized production snapshot. PII is automatically scrubbed using our data masking pipeline.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="monitoring">
+                    <h2>Monitoring & Observability</h2>
+                    <p>Each environment has dedicated monitoring dashboards:</p>
+
+                    <div class="monitoring-links">
+                        <a href="https://grafana.iraforce.cloud/d/staging" class="monitoring-link" target="_blank">
+                            <span class="monitoring-icon">📊</span>
+                            <div>
+                                <strong>Grafana Dashboards</strong>
+                                <span>System metrics, API performance, error rates</span>
+                            </div>
+                        </a>
+                        <a href="https://sentry.iraforce.cloud" class="monitoring-link" target="_blank">
+                            <span class="monitoring-icon">🐛</span>
+                            <div>
+                                <strong>Sentry Error Tracking</strong>
+                                <span>Exception monitoring and alerting</span>
+                            </div>
+                        </a>
+                        <a href="https://app.datadoghq.com" class="monitoring-link" target="_blank">
+                            <span class="monitoring-icon">🔍</span>
+                            <div>
+                                <strong>Datadog APM</strong>
+                                <span>Distributed tracing and APM (Production)</span>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <section id="next-steps">
+                    <h2>Next Steps</h2>
+                    <div class="next-links">
+                        <a href="api-overview.html" class="next-link">
+                            <span class="next-label">Next</span>
+                            <span class="next-title">API Overview →</span>
+                        </a>
+                        <a href="config-env.html" class="next-link">
+                            <span class="next-label">Related</span>
+                            <span class="next-title">Environment Variables →</span>
+                        </a>
+                    </div>
+                </section>
+            </article>
+
+            <!-- Table of Contents -->
+            <aside class="toc">
+                <h4>On this page</h4>
+                <nav>
+                    <a href="#overview" class="toc-link">Environment Overview</a>
+                    <a href="#access" class="toc-link">Environment Access</a>
+                    <a href="#configuration" class="toc-link">Environment Configuration</a>
+                    <a href="#deployment-flow" class="toc-link">Deployment Flow</a>
+                    <a href="#database" class="toc-link">Database Per Environment</a>
+                    <a href="#monitoring" class="toc-link">Monitoring & Observability</a>
+                    <a href="#next-steps" class="toc-link">Next Steps</a>
+                </nav>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Search Modal -->
+    <div id="search-modal" class="search-modal">
+        <div class="search-modal-content">
+            <div class="search-modal-header">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                </svg>
+                <input type="text" id="modal-search-input" placeholder="Search documentation..." autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </div>
+
+    <script src="../js/search.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

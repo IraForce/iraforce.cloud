@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRA FORCE | Developer Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/prism-custom.css">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 4L6 12v16l14 8 14-8V12L20 4z" fill="url(#shield-gradient)" stroke="#13B5EA" stroke-width="1.5"/>
+                        <path d="M20 10l-2.5 5-5.5.8 4 3.9-.95 5.3L20 22.5l4.95 2.5-.95-5.3 4-3.9-5.5-.8L20 10z" fill="#E8E8E8"/>
+                        <path d="M14 28l6-4 6 4" stroke="#13B5EA" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 30l8-5 8 5" stroke="#13B5EA" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+                        <defs>
+                            <linearGradient id="shield-gradient" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#13B5EA"/>
+                                <stop offset="100%" stop-color="#003594"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">IRA <span class="highlight">FORCE</span></span>
+                <span class="logo-badge">DOCS</span>
+            </a>
+        </div>
+        <div class="nav-center">
+            <div class="search-container">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+                <kbd class="search-shortcut">⌘K</kbd>
+            </div>
+        </div>
+        <div class="nav-right">
+            <a href="pages/changelog.html" class="nav-link">Changelog</a>
+            <a href="https://github.com/iraforce" class="nav-link github-link" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                    <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                </svg>
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                    </svg>
+                    Getting Started
+                </h3>
+                <ul class="sidebar-links">
+                    <li><a href="index.html" class="active">Introduction</a></li>
+                    <li><a href="pages/quickstart.html">Quick Start Guide</a></li>
+                    <li><a href="pages/architecture.html">System Architecture</a></li>
+                    <li><a href="pages/environments.html">Environments</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                    API Reference
+                </h3>
+                <ul class="sidebar-links">
+                    <li><a href="pages/api-overview.html">Overview</a></li>
+                    <li><a href="pages/api-authentication.html">Authentication</a></li>
+                    <li><a href="pages/api-employees.html">Employees API</a></li>
+                    <li><a href="pages/api-scheduling.html">Scheduling API</a></li>
+                    <li><a href="pages/api-attendance.html">Attendance API</a></li>
+                    <li><a href="pages/api-incidents.html">Incidents API</a></li>
+                    <li><a href="pages/api-webhooks.html">Webhooks</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+                    </svg>
+                    Configuration
+                </h3>
+                <ul class="sidebar-links">
+                    <li><a href="pages/config-database.html">Database Setup</a></li>
+                    <li><a href="pages/config-redis.html">Redis Configuration</a></li>
+                    <li><a href="pages/config-env.html">Environment Variables</a></li>
+                    <li><a href="pages/config-docker.html">Docker Setup</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"/>
+                        <path d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z"/>
+                    </svg>
+                    Guides
+                </h3>
+                <ul class="sidebar-links">
+                    <li><a href="pages/guide-deployment.html">Deployment Guide</a></li>
+                    <li><a href="pages/guide-testing.html">Testing Strategy</a></li>
+                    <li><a href="pages/guide-mobile.html">Mobile App Development</a></li>
+                    <li><a href="pages/guide-soc.html">SOC Integration</a></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section tools-section">
+                <h3 class="sidebar-title">
+                    <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/>
+                    </svg>
+                    Internal Tools
+                </h3>
+                <ul class="sidebar-links tools-links">
+                    <li>
+                        <a href="https://grafana.iraforce.cloud" target="_blank" class="tool-link">
+                            <span class="tool-icon grafana"></span>
+                            Grafana
+                            <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/iraforce" target="_blank" class="tool-link">
+                            <span class="tool-icon github"></span>
+                            GitHub
+                            <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://jenkins.iraforce.cloud" target="_blank" class="tool-link">
+                            <span class="tool-icon jenkins"></span>
+                            Jenkins CI
+                            <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://sentry.iraforce.cloud" target="_blank" class="tool-link">
+                            <span class="tool-icon sentry"></span>
+                            Sentry
+                            <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://argocd.iraforce.cloud" target="_blank" class="tool-link">
+                            <span class="tool-icon argocd"></span>
+                            ArgoCD
+                            <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://jira.iraforce.cloud" target="_blank" class="tool-link">
+                            <span class="tool-icon jira"></span>
+                            Jira
+                            <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://swagger.iraforce.cloud" target="_blank" class="tool-link">
+                            <span class="tool-icon swagger"></span>
+                            Swagger UI
+                            <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                            </svg>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://postgres.iraforce.cloud" target="_blank" class="tool-link">
+                            <span class="tool-icon postgres"></span>
+                            pgAdmin
+                            <svg class="external-icon" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <div class="content-header">
+                <div class="breadcrumb">
+                    <a href="index.html">Docs</a>
+                    <span class="separator">/</span>
+                    <span class="current">Introduction</span>
+                </div>
+                <div class="version-badge">v2.4.1</div>
+            </div>
+
+            <article class="doc-content">
+                <h1>Welcome to IRA FORCE Developer Portal</h1>
+                
+                <p class="lead">
+                    IRA FORCE is a comprehensive workforce management platform designed for security services and field operations. 
+                    This documentation provides everything you need to integrate, develop, and deploy IRA FORCE solutions.
+                </p>
+
+                <div class="callout callout-info">
+                    <div class="callout-icon">
+                        <svg viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="callout-content">
+                        <strong>New to IRA FORCE?</strong>
+                        Start with our <a href="pages/quickstart.html">Quick Start Guide</a> to get up and running in minutes.
+                    </div>
+                </div>
+
+                <h2>Platform Overview</h2>
+                
+                <p>
+                    IRA FORCE combines security operations management with advanced workforce tools, providing a unified platform 
+                    for time tracking, scheduling, guard tours, incident reporting, and real-time communications.
+                </p>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3>Time & Attendance</h3>
+                        <p>GPS-enabled clock-in/out, geofencing, breadcrumb tracking, and automated timesheet management.</p>
+                        <a href="pages/api-attendance.html" class="feature-link">View API →</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3>Smart Scheduling</h3>
+                        <p>AI-assisted shift management, drag-and-drop scheduling, and automatic conflict detection.</p>
+                        <a href="pages/api-scheduling.html" class="feature-link">View API →</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                            </svg>
+                        </div>
+                        <h3>Guard Tour</h3>
+                        <p>NFC/QR checkpoint verification, route optimization, and real-time patrol tracking.</p>
+                        <a href="pages/guide-soc.html" class="feature-link">Learn More →</a>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                        </div>
+                        <h3>Incident Reporting</h3>
+                        <p>AI-powered report writing, multimedia evidence capture, and automated escalation workflows.</p>
+                        <a href="pages/api-incidents.html" class="feature-link">View API →</a>
+                    </div>
+                </div>
+
+                <h2>Quick Links</h2>
+
+                <div class="quick-links-grid">
+                    <a href="pages/api-authentication.html" class="quick-link">
+                        <svg viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Authentication</span>
+                    </a>
+                    <a href="pages/api-webhooks.html" class="quick-link">
+                        <svg viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Webhooks</span>
+                    </a>
+                    <a href="pages/config-docker.html" class="quick-link">
+                        <svg viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                        <span>Docker Setup</span>
+                    </a>
+                    <a href="pages/guide-deployment.html" class="quick-link">
+                        <svg viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Deployment</span>
+                    </a>
+                </div>
+
+                <h2>Code Example</h2>
+
+                <p>Here's a quick example of authenticating and fetching employee data:</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-lang">JavaScript</span>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                                <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z"/>
+                                <path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z"/>
+                            </svg>
+                            Copy
+                        </button>
+                    </div>
+                    <pre><code class="language-javascript">import { IraForceClient } from '@iraforce/sdk';
+
+// Initialize the client
+const client = new IraForceClient({
+  apiKey: process.env.IRAFORCE_API_KEY,
+  environment: 'production'
+});
+
+// Fetch all active employees
+async function getActiveEmployees() {
+  const employees = await client.employees.list({
+    status: 'active',
+    include: ['shifts', 'location']
+  });
+  
+  return employees.data;
+}
+
+// Clock in an employee with GPS
+async function clockIn(employeeId, coordinates) {
+  const attendance = await client.attendance.clockIn({
+    employeeId,
+    latitude: coordinates.lat,
+    longitude: coordinates.lng,
+    method: 'mobile_app'
+  });
+  
+  console.log(`Clocked in at ${attendance.timestamp}`);
+  return attendance;
+}</code></pre>
+                </div>
+
+                <h2>System Status</h2>
+
+                <div class="status-grid">
+                    <div class="status-item operational">
+                        <span class="status-indicator"></span>
+                        <span class="status-name">API</span>
+                        <span class="status-value">Operational</span>
+                    </div>
+                    <div class="status-item operational">
+                        <span class="status-indicator"></span>
+                        <span class="status-name">Web App</span>
+                        <span class="status-value">Operational</span>
+                    </div>
+                    <div class="status-item operational">
+                        <span class="status-indicator"></span>
+                        <span class="status-name">Mobile Apps</span>
+                        <span class="status-value">Operational</span>
+                    </div>
+                    <div class="status-item operational">
+                        <span class="status-indicator"></span>
+                        <span class="status-name">SOC Dashboard</span>
+                        <span class="status-value">Operational</span>
+                    </div>
+                </div>
+
+                <div class="callout callout-tip">
+                    <div class="callout-icon">
+                        <svg viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <div class="callout-content">
+                        <strong>Need help?</strong>
+                        Join our internal <a href="https://slack.iraforce.cloud">#dev-support</a> Slack channel or check the <a href="pages/faq.html">FAQ</a>.
+                    </div>
+                </div>
+            </article>
+
+            <footer class="doc-footer">
+                <div class="footer-nav">
+                    <div class="footer-nav-prev"></div>
+                    <div class="footer-nav-next">
+                        <a href="pages/quickstart.html">
+                            <span class="nav-label">Next</span>
+                            <span class="nav-title">Quick Start Guide →</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-meta">
+                    <span>Last updated: January 2026</span>
+                    <a href="https://github.com/iraforce/docs/edit/main/index.html">Edit this page</a>
+                </div>
+            </footer>
+        </main>
+
+        <!-- Table of Contents -->
+        <aside class="toc">
+            <h4>On this page</h4>
+            <nav>
+                <ul>
+                    <li><a href="#platform-overview">Platform Overview</a></li>
+                    <li><a href="#quick-links">Quick Links</a></li>
+                    <li><a href="#code-example">Code Example</a></li>
+                    <li><a href="#system-status">System Status</a></li>
+                </ul>
+            </nav>
+        </aside>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="search-modal">
+        <div class="search-modal-backdrop"></div>
+        <div class="search-modal-content">
+            <div class="search-modal-header">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                </svg>
+                <input type="text" id="modal-search-input" placeholder="Search documentation...">
+                <kbd>ESC</kbd>
+            </div>
+            <div class="search-results" id="search-results">
+                <div class="search-hint">Start typing to search...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/search.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

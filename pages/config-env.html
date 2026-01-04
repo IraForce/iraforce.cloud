@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environment Variables - IRA FORCE Docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../index.html" class="logo">
+                <img src="../assets/iraforce.jpeg" alt="IRA FORCE">
+                <span>IRA FORCE</span>
+            </a>
+            <span class="version-badge">v2.4.0</span>
+        </div>
+        <div class="nav-center">
+            <a href="quickstart.html">Quickstart</a>
+            <a href="api-overview.html">API Reference</a>
+            <a href="architecture.html">Architecture</a>
+            <a href="config-database.html" class="active">Configuration</a>
+        </div>
+        <div class="nav-right">
+            <button class="search-trigger" onclick="openSearch()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <span>Search</span>
+                <kbd>⌘K</kbd>
+            </button>
+            <a href="https://github.com/iraforce" class="icon-link" target="_blank">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+        </div>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Getting Started</div>
+                <a href="quickstart.html">Quickstart Guide</a>
+                <a href="architecture.html">System Architecture</a>
+                <a href="environments.html">Environments</a>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">API Reference</div>
+                <a href="api-overview.html">Overview</a>
+                <a href="api-authentication.html">Authentication</a>
+                <a href="api-employees.html">Employees</a>
+                <a href="api-scheduling.html">Scheduling</a>
+                <a href="api-attendance.html">Attendance</a>
+                <a href="api-incidents.html">Incidents</a>
+                <a href="api-webhooks.html">Webhooks</a>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Configuration</div>
+                <a href="config-database.html">Database</a>
+                <a href="config-redis.html">Redis</a>
+                <a href="config-env.html" class="active">Environment Variables</a>
+                <a href="config-docker.html">Docker</a>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Guides</div>
+                <a href="guide-deployment.html">Deployment</a>
+                <a href="guide-testing.html">Testing</a>
+                <a href="guide-mobile.html">Mobile Development</a>
+                <a href="guide-soc.html">SOC Integration</a>
+            </div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Internal Tools</div>
+                <a href="https://grafana.iraforce.internal" target="_blank">Grafana Dashboard ↗</a>
+                <a href="https://github.com/iraforce" target="_blank">GitHub Repository ↗</a>
+                <a href="https://jenkins.iraforce.internal" target="_blank">Jenkins CI/CD ↗</a>
+                <a href="https://sentry.iraforce.internal" target="_blank">Sentry Errors ↗</a>
+                <a href="https://argocd.iraforce.internal" target="_blank">ArgoCD ↗</a>
+                <a href="https://jira.iraforce.internal" target="_blank">Jira Board ↗</a>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div class="breadcrumb">
+                <a href="../index.html">Docs</a>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                <a href="config-database.html">Configuration</a>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                <span>Environment Variables</span>
+            </div>
+
+            <h1>Environment Variables</h1>
+            <p class="lead">Complete reference for all environment variables used across IRA FORCE services. Variables are organized by category and service.</p>
+
+            <div class="callout callout-warning">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div>
+                    <strong>Sensitive Values</strong>
+                    <p>Production environment variables containing secrets are stored in <strong>HashiCorp Vault</strong>. Access credentials through the internal password manager.</p>
+                </div>
+            </div>
+
+            <section id="core-variables">
+                <h2>Core Application Variables</h2>
+                <p>Essential variables required for all IRA FORCE services to function properly.</p>
+
+                <div class="env-category">
+                    <h3>Application Settings</h3>
+                    <table class="env-table">
+                        <thead>
+                            <tr>
+                                <th>Variable</th>
+                                <th>Description</th>
+                                <th>Required</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>NODE_ENV</code></td>
+                                <td>Runtime environment (development, staging, production)</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><code>APP_PORT</code></td>
+                                <td>Port for the application server</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><code>APP_SECRET</code></td>
+                                <td>Secret key for session encryption</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><code>LOG_LEVEL</code></td>
+                                <td>Logging verbosity (debug, info, warn, error)</td>
+                                <td>No</td>
+                            </tr>
+                            <tr>
+                                <td><code>CORS_ORIGINS</code></td>
+                                <td>Allowed CORS origins (comma-separated)</td>
+                                <td>Yes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="database-variables">
+                <h2>Database Variables</h2>
+                <p>PostgreSQL connection and pool configuration.</p>
+
+                <table class="env-table">
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Description</th>
+                            <th>Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>DATABASE_URL</code></td>
+                            <td>Full PostgreSQL connection string</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td><code>DB_POOL_MIN</code></td>
+                            <td>Minimum connection pool size</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><code>DB_POOL_MAX</code></td>
+                            <td>Maximum connection pool size</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><code>DB_SSL_MODE</code></td>
+                            <td>SSL mode for database connections</td>
+                            <td>Yes (prod)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p><a href="config-database.html">View full database configuration guide →</a></p>
+            </section>
+
+            <section id="redis-variables">
+                <h2>Redis Variables</h2>
+                <p>Redis connection settings for caching and real-time features.</p>
+
+                <table class="env-table">
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Description</th>
+                            <th>Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>REDIS_URL</code></td>
+                            <td>Redis connection string</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td><code>REDIS_CLUSTER_MODE</code></td>
+                            <td>Enable Redis cluster mode</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><code>REDIS_TLS_ENABLED</code></td>
+                            <td>Enable TLS for Redis connections</td>
+                            <td>Yes (prod)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p><a href="config-redis.html">View full Redis configuration guide →</a></p>
+            </section>
+
+            <section id="auth-variables">
+                <h2>Authentication Variables</h2>
+                <p>JWT, OAuth, and SSO configuration settings.</p>
+
+                <table class="env-table">
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Description</th>
+                            <th>Required</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>JWT_SECRET</code></td>
+                            <td>Secret for signing JWT tokens</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td><code>JWT_EXPIRY</code></td>
+                            <td>Token expiration time (e.g., 24h, 7d)</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td><code>OAUTH_CLIENT_ID</code></td>
+                            <td>OAuth provider client ID</td>
+                            <td>SSO only</td>
+                        </tr>
+                        <tr>
+                            <td><code>OAUTH_CLIENT_SECRET</code></td>
+                            <td>OAuth provider client secret</td>
+                            <td>SSO only</td>
+                        </tr>
+                        <tr>
+                            <td><code>SSO_ENABLED</code></td>
+                            <td>Enable enterprise SSO</td>
+                            <td>No</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="service-variables">
+                <h2>External Service Variables</h2>
+                <p>Third-party integrations and external service credentials.</p>
+
+                <div class="env-category">
+                    <h3>AWS Services</h3>
+                    <table class="env-table">
+                        <thead>
+                            <tr>
+                                <th>Variable</th>
+                                <th>Description</th>
+                                <th>Required</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>AWS_ACCESS_KEY_ID</code></td>
+                                <td>AWS access key</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><code>AWS_SECRET_ACCESS_KEY</code></td>
+                                <td>AWS secret key</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><code>AWS_REGION</code></td>
+                                <td>Default AWS region</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><code>S3_BUCKET_NAME</code></td>
+                                <td>S3 bucket for file uploads</td>
+                                <td>Yes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="env-category">
+                    <h3>Notification Services</h3>
+                    <table class="env-table">
+                        <thead>
+                            <tr>
+                                <th>Variable</th>
+                                <th>Description</th>
+                                <th>Required</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>TWILIO_ACCOUNT_SID</code></td>
+                                <td>Twilio account SID for SMS</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><code>TWILIO_AUTH_TOKEN</code></td>
+                                <td>Twilio authentication token</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><code>SENDGRID_API_KEY</code></td>
+                                <td>SendGrid API key for emails</td>
+                                <td>Yes</td>
+                            </tr>
+                            <tr>
+                                <td><code>FCM_SERVER_KEY</code></td>
+                                <td>Firebase Cloud Messaging key</td>
+                                <td>Yes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="feature-flags">
+                <h2>Feature Flags</h2>
+                <p>Toggle features on or off per environment.</p>
+
+                <table class="env-table">
+                    <thead>
+                        <tr>
+                            <th>Variable</th>
+                            <th>Description</th>
+                            <th>Default</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>FEATURE_AI_SCHEDULING</code></td>
+                            <td>Enable AI-assisted scheduling</td>
+                            <td>false</td>
+                        </tr>
+                        <tr>
+                            <td><code>FEATURE_REPORTPRO_AI</code></td>
+                            <td>Enable ReportPro AI writing</td>
+                            <td>false</td>
+                        </tr>
+                        <tr>
+                            <td><code>FEATURE_BIOMETRIC_AUTH</code></td>
+                            <td>Enable biometric authentication</td>
+                            <td>true</td>
+                        </tr>
+                        <tr>
+                            <td><code>FEATURE_SOC_MODULE</code></td>
+                            <td>Enable Security Operations Center</td>
+                            <td>false</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="callout callout-info">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    <div>
+                        <strong>Feature Flag Management</strong>
+                        <p>Production feature flags are managed through LaunchDarkly. Contact DevOps for access.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="resources">
+                <h2>Related Resources</h2>
+                <div class="link-grid">
+                    <a href="https://vault.iraforce.internal" class="link-card" target="_blank">
+                        <div class="link-card-icon">🔐</div>
+                        <div class="link-card-content">
+                            <strong>HashiCorp Vault</strong>
+                            <span>Secrets management</span>
+                        </div>
+                    </a>
+                    <a href="config-docker.html" class="link-card">
+                        <div class="link-card-icon">🐳</div>
+                        <div class="link-card-content">
+                            <strong>Docker Configuration</strong>
+                            <span>Container environment setup</span>
+                        </div>
+                    </a>
+                    <a href="environments.html" class="link-card">
+                        <div class="link-card-icon">🌐</div>
+                        <div class="link-card-content">
+                            <strong>Environments</strong>
+                            <span>Dev, staging, production</span>
+                        </div>
+                    </a>
+                    <a href="https://github.com/iraforce/config-templates" class="link-card" target="_blank">
+                        <div class="link-card-icon">📄</div>
+                        <div class="link-card-content">
+                            <strong>.env Templates</strong>
+                            <span>GitHub config templates</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <div class="page-nav">
+                <a href="config-redis.html" class="page-nav-item prev">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+                    <div>
+                        <span>Previous</span>
+                        <strong>Redis</strong>
+                    </div>
+                </a>
+                <a href="config-docker.html" class="page-nav-item next">
+                    <div>
+                        <span>Next</span>
+                        <strong>Docker</strong>
+                    </div>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+                </a>
+            </div>
+        </main>
+
+        <aside class="toc">
+            <div class="toc-title">On this page</div>
+            <nav>
+                <a href="#core-variables">Core Application Variables</a>
+                <a href="#database-variables">Database Variables</a>
+                <a href="#redis-variables">Redis Variables</a>
+                <a href="#auth-variables">Authentication Variables</a>
+                <a href="#service-variables">External Service Variables</a>
+                <a href="#feature-flags">Feature Flags</a>
+                <a href="#resources">Related Resources</a>
+            </nav>
+        </aside>
+    </div>
+
+    <div id="search-modal" class="search-modal">
+        <div class="search-modal-content">
+            <div class="search-input-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/search.js"></script>
+</body>
+</html>

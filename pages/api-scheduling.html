@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheduling API | IRA FORCE Docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-custom.css">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 4L6 12v16l14 8 14-8V12L20 4z" fill="url(#shield-gradient)" stroke="#13B5EA" stroke-width="1.5"/>
+                        <path d="M20 10l-2.5 5-5.5.8 4 3.9-.95 5.3L20 22.5l4.95 2.5-.95-5.3 4-3.9-5.5-.8L20 10z" fill="#E8E8E8"/>
+                        <path d="M14 28l6-4 6 4" stroke="#13B5EA" stroke-width="2" stroke-linecap="round"/>
+                        <defs><linearGradient id="shield-gradient" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#13B5EA"/><stop offset="100%" stop-color="#003594"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <span class="logo-text">IRA <span class="highlight">FORCE</span></span>
+                <span class="logo-badge">DOCS</span>
+            </a>
+        </div>
+        <div class="nav-center">
+            <div class="search-container">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+                <input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off">
+                <kbd class="search-shortcut">⌘K</kbd>
+            </div>
+        </div>
+        <div class="nav-right">
+            <a href="changelog.html" class="nav-link">Changelog</a>
+            <a href="https://github.com/iraforce" class="nav-link github-link" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>Getting Started</h3>
+                <ul class="sidebar-links">
+                    <li><a href="../index.html">Introduction</a></li>
+                    <li><a href="quickstart.html">Quick Start Guide</a></li>
+                    <li><a href="architecture.html">System Architecture</a></li>
+                    <li><a href="environments.html">Environments</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3 class="sidebar-title"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>API Reference</h3>
+                <ul class="sidebar-links">
+                    <li><a href="api-overview.html">Overview</a></li>
+                    <li><a href="api-authentication.html">Authentication</a></li>
+                    <li><a href="api-employees.html">Employees API</a></li>
+                    <li><a href="api-scheduling.html" class="active">Scheduling API</a></li>
+                    <li><a href="api-attendance.html">Attendance API</a></li>
+                    <li><a href="api-incidents.html">Incidents API</a></li>
+                    <li><a href="api-webhooks.html">Webhooks</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3 class="sidebar-title"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>Configuration</h3>
+                <ul class="sidebar-links">
+                    <li><a href="config-database.html">Database Setup</a></li>
+                    <li><a href="config-redis.html">Redis Configuration</a></li>
+                    <li><a href="config-env.html">Environment Variables</a></li>
+                    <li><a href="config-docker.html">Docker Setup</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section">
+                <h3 class="sidebar-title"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"/><path d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z"/></svg>Guides</h3>
+                <ul class="sidebar-links">
+                    <li><a href="guide-deployment.html">Deployment Guide</a></li>
+                    <li><a href="guide-testing.html">Testing Strategy</a></li>
+                    <li><a href="guide-mobile.html">Mobile App Development</a></li>
+                    <li><a href="guide-soc.html">SOC Integration</a></li>
+                </ul>
+            </div>
+            <div class="sidebar-section tools-section">
+                <h3 class="sidebar-title"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg>Internal Tools</h3>
+                <ul class="sidebar-links tools-links">
+                    <li><a href="https://grafana.iraforce.cloud" target="_blank" class="tool-link"><span class="tool-icon grafana"></span>Grafana<svg class="external-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                    <li><a href="https://github.com/iraforce" target="_blank" class="tool-link"><span class="tool-icon github"></span>GitHub<svg class="external-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                    <li><a href="https://jenkins.iraforce.cloud" target="_blank" class="tool-link"><span class="tool-icon jenkins"></span>Jenkins CI<svg class="external-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                    <li><a href="https://swagger.iraforce.cloud" target="_blank" class="tool-link"><span class="tool-icon swagger"></span>Swagger UI<svg class="external-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div class="content-header">
+                <div class="breadcrumbs">
+                    <a href="../index.html">Docs</a><span class="separator">/</span>
+                    <a href="api-overview.html">API Reference</a><span class="separator">/</span>
+                    <span class="current">Scheduling API</span>
+                </div>
+                <span class="version-badge">v2.4.0</span>
+            </div>
+
+            <article class="doc-content">
+                <h1>Scheduling API</h1>
+                <p class="lead">Create, manage, and optimize employee schedules, shifts, and site assignments through the Scheduling API.</p>
+
+                <div class="callout callout-info">
+                    <div class="callout-title"><svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>Internal API Documentation</div>
+                    <p>Full API specifications are available in Swagger UI. This page provides an overview and quick reference.</p>
+                </div>
+
+                <h2 id="overview">Overview</h2>
+                <p>The Scheduling API enables comprehensive shift management including creation, assignment, swapping, and AI-assisted optimization for workforce planning.</p>
+
+                <h2 id="shifts">Shift Management</h2>
+                
+                <div class="endpoint-card">
+                    <div class="endpoint-header"><span class="method get">GET</span><code>/api/v1/shifts</code></div>
+                    <p>List all shifts with filtering by date range, site, and employee.</p>
+                    <a href="https://swagger.iraforce.cloud/#/scheduling/shifts-list" target="_blank" class="endpoint-link">View in Swagger →</a>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header"><span class="method post">POST</span><code>/api/v1/shifts</code></div>
+                    <p>Create a new shift with employee assignment and site allocation.</p>
+                    <a href="https://swagger.iraforce.cloud/#/scheduling/shifts-create" target="_blank" class="endpoint-link">View in Swagger →</a>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header"><span class="method post">POST</span><code>/api/v1/shifts/bulk</code></div>
+                    <p>Create multiple shifts in a single request for recurring schedules.</p>
+                    <a href="https://swagger.iraforce.cloud/#/scheduling/shifts-bulk" target="_blank" class="endpoint-link">View in Swagger →</a>
+                </div>
+
+                <h2 id="schedules">Schedule Templates</h2>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header"><span class="method get">GET</span><code>/api/v1/schedules/templates</code></div>
+                    <p>List available schedule templates for quick deployment.</p>
+                    <a href="https://swagger.iraforce.cloud/#/scheduling/templates-list" target="_blank" class="endpoint-link">View in Swagger →</a>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header"><span class="method post">POST</span><code>/api/v1/schedules/generate</code></div>
+                    <p>Generate schedules from templates with AI optimization.</p>
+                    <a href="https://swagger.iraforce.cloud/#/scheduling/generate" target="_blank" class="endpoint-link">View in Swagger →</a>
+                </div>
+
+                <h2 id="swaps">Shift Swaps & Requests</h2>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header"><span class="method post">POST</span><code>/api/v1/shifts/{id}/swap-request</code></div>
+                    <p>Request a shift swap with another employee.</p>
+                    <a href="https://swagger.iraforce.cloud/#/scheduling/swap-request" target="_blank" class="endpoint-link">View in Swagger →</a>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header"><span class="method post">POST</span><code>/api/v1/shifts/{id}/release</code></div>
+                    <p>Release a shift for open claiming by available employees.</p>
+                    <a href="https://swagger.iraforce.cloud/#/scheduling/release" target="_blank" class="endpoint-link">View in Swagger →</a>
+                </div>
+
+                <h2 id="resources">Resources</h2>
+                <div class="link-grid">
+                    <a href="https://swagger.iraforce.cloud/#/scheduling" target="_blank" class="link-card">
+                        <div class="link-icon swagger"></div>
+                        <div class="link-content"><h4>Swagger Documentation</h4><p>Complete scheduling API specification</p></div>
+                    </a>
+                    <a href="https://github.com/iraforce/scheduling-examples" target="_blank" class="link-card">
+                        <div class="link-icon github"></div>
+                        <div class="link-content"><h4>Code Examples</h4><p>Scheduling integration samples</p></div>
+                    </a>
+                </div>
+
+                <div class="page-nav">
+                    <a href="api-employees.html" class="nav-prev"><span class="nav-label">Previous</span><span class="nav-title">← Employees API</span></a>
+                    <a href="api-attendance.html" class="nav-next"><span class="nav-label">Next</span><span class="nav-title">Attendance API →</span></a>
+                </div>
+            </article>
+        </main>
+
+        <aside class="toc">
+            <h4>On this page</h4>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#shifts">Shift Management</a></li>
+                <li><a href="#schedules">Schedule Templates</a></li>
+                <li><a href="#swaps">Shift Swaps & Requests</a></li>
+                <li><a href="#resources">Resources</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <div class="search-modal" id="search-modal">
+        <div class="search-modal-content">
+            <div class="search-modal-header">
+                <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+                <input type="text" id="modal-search-input" placeholder="Search documentation..." autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <div class="search-results" id="search-results"></div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOC Integration | IRA FORCE Docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/prism-custom.css">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-left"><a href="../index.html" class="logo"><div class="logo-icon"><svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 4L6 12v16l14 8 14-8V12L20 4z" fill="url(#shield-gradient)" stroke="#13B5EA" stroke-width="1.5"/><path d="M20 10l-2.5 5-5.5.8 4 3.9-.95 5.3L20 22.5l4.95 2.5-.95-5.3 4-3.9-5.5-.8L20 10z" fill="#E8E8E8"/><path d="M14 28l6-4 6 4" stroke="#13B5EA" stroke-width="2" stroke-linecap="round"/><defs><linearGradient id="shield-gradient" x1="6" y1="4" x2="34" y2="36" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#13B5EA"/><stop offset="100%" stop-color="#003594"/></linearGradient></defs></svg></div><span class="logo-text">IRA <span class="highlight">FORCE</span></span><span class="logo-badge">DOCS</span></a></div>
+        <div class="nav-center"><div class="search-container"><svg class="search-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg><input type="text" id="search-input" placeholder="Search documentation..." autocomplete="off"><kbd class="search-shortcut">⌘K</kbd></div></div>
+        <div class="nav-right"><a href="changelog.html" class="nav-link">Changelog</a><a href="https://github.com/iraforce" class="nav-link github-link" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a></div>
+    </nav>
+    <div class="main-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-section"><h3 class="sidebar-title"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>Getting Started</h3><ul class="sidebar-links"><li><a href="../index.html">Introduction</a></li><li><a href="quickstart.html">Quick Start Guide</a></li><li><a href="architecture.html">System Architecture</a></li><li><a href="environments.html">Environments</a></li></ul></div>
+            <div class="sidebar-section"><h3 class="sidebar-title"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>API Reference</h3><ul class="sidebar-links"><li><a href="api-overview.html">Overview</a></li><li><a href="api-authentication.html">Authentication</a></li><li><a href="api-employees.html">Employees API</a></li><li><a href="api-scheduling.html">Scheduling API</a></li><li><a href="api-attendance.html">Attendance API</a></li><li><a href="api-incidents.html">Incidents API</a></li><li><a href="api-webhooks.html">Webhooks</a></li></ul></div>
+            <div class="sidebar-section"><h3 class="sidebar-title"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>Configuration</h3><ul class="sidebar-links"><li><a href="config-database.html">Database Setup</a></li><li><a href="config-redis.html">Redis Configuration</a></li><li><a href="config-env.html">Environment Variables</a></li><li><a href="config-docker.html">Docker Setup</a></li></ul></div>
+            <div class="sidebar-section"><h3 class="sidebar-title"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z"/><path d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z"/></svg>Guides</h3><ul class="sidebar-links"><li><a href="guide-deployment.html">Deployment Guide</a></li><li><a href="guide-testing.html">Testing Strategy</a></li><li><a href="guide-mobile.html">Mobile App Development</a></li><li><a href="guide-soc.html" class="active">SOC Integration</a></li></ul></div>
+            <div class="sidebar-section tools-section"><h3 class="sidebar-title"><svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M4 4a2 2 0 012-2h4.586A2 2 0 0112 2.586L15.414 6A2 2 0 0116 7.414V16a2 2 0 01-2 2H6a2 2 0 01-2-2V4z" clip-rule="evenodd"/></svg>Internal Tools</h3><ul class="sidebar-links tools-links"><li><a href="https://soc.iraforce.cloud" target="_blank" class="tool-link"><span class="tool-icon soc"></span>SOC Dashboard<svg class="external-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li><li><a href="https://grafana.iraforce.cloud/d/soc" target="_blank" class="tool-link"><span class="tool-icon grafana"></span>SOC Metrics<svg class="external-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/></svg></a></li></ul></div>
+        </aside>
+        <main class="content">
+            <div class="content-header"><div class="breadcrumbs"><a href="../index.html">Docs</a><span class="separator">/</span><span class="current">Guides</span><span class="separator">/</span><span class="current">SOC Integration</span></div><span class="version-badge">v2.4.0</span></div>
+            <article class="doc-content">
+                <h1>SOC Integration</h1>
+                <p class="lead">Security Operations Center integration guide for real-time monitoring, dispatch operations, and incident management.</p>
+
+                <div class="callout callout-warning"><div class="callout-title"><svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>Enterprise Feature</div><p>SOC integration is available on Enterprise plans only. Contact sales for access and configuration assistance.</p></div>
+
+                <h2 id="overview">Overview</h2>
+                <p>The Security Operations Center (SOC) module provides a unified command center for real-time oversight of security operations, including live guard tracking, incident management, and intelligent dispatch.</p>
+
+                <h2 id="capabilities">Core Capabilities</h2>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">LIVE</span>
+                        <code>Command Center Dashboard</code>
+                    </div>
+                    <p>Real-time visualization of guard locations, patrol progress, and active incidents on an interactive map.</p>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-post">DISPATCH</span>
+                        <code>Intelligent Dispatch</code>
+                    </div>
+                    <p>AI-powered guard assignment based on proximity, availability, certifications, and skill matching.</p>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-put">ALERTS</span>
+                        <code>Real-time Alerts</code>
+                    </div>
+                    <p>Configurable alert rules for geofence violations, missed checkpoints, panic buttons, and SLA breaches.</p>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-delete">ESCALATE</span>
+                        <code>Escalation Workflows</code>
+                    </div>
+                    <p>Automated escalation chains with configurable timeouts and multi-channel notifications.</p>
+                </div>
+
+                <h2 id="integrations">External Integrations</h2>
+                <p>The SOC module supports integration with third-party security systems for unified monitoring.</p>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">CCTV</span>
+                        <span>Camera Systems</span>
+                    </div>
+                    <p>Integration with ONVIF-compatible cameras for live video feeds and recorded playback.</p>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-post">ACCESS</span>
+                        <span>Access Control</span>
+                    </div>
+                    <p>Real-time badge/lock status from Lenel, HID, and other access control systems.</p>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-put">ALARMS</span>
+                        <span>Alarm Systems</span>
+                    </div>
+                    <p>Alarm receiver integration for automatic incident creation and dispatch.</p>
+                </div>
+
+                <h2 id="api">SOC API Endpoints</h2>
+                <p>The SOC module exposes dedicated API endpoints for integration with external systems. See the Incidents API for incident management endpoints.</p>
+
+                <div class="callout callout-info"><div class="callout-title"><svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>API Access</div><p>SOC API endpoints require additional permissions. Request SOC API access via the internal IT portal.</p></div>
+
+                <h2 id="webhooks">SOC Webhooks</h2>
+                <p>Subscribe to SOC-specific webhook events for real-time integration with your systems.</p>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-post">EVENT</span>
+                        <code>incident.created</code>
+                    </div>
+                    <p>Triggered when a new incident is reported via mobile app, SOC dashboard, or alarm integration.</p>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-put">EVENT</span>
+                        <code>incident.escalated</code>
+                    </div>
+                    <p>Triggered when an incident is escalated due to timeout or manual escalation.</p>
+                </div>
+
+                <div class="endpoint-card">
+                    <div class="endpoint-header">
+                        <span class="method-badge method-get">EVENT</span>
+                        <code>dispatch.assigned</code>
+                    </div>
+                    <p>Triggered when a guard is dispatched to an incident or job.</p>
+                </div>
+
+                <h2 id="monitoring">SOC Monitoring</h2>
+                <p>Monitor SOC operations and system health through dedicated dashboards.</p>
+
+                <div class="link-grid">
+                    <a href="https://soc.iraforce.cloud" target="_blank" class="link-card"><div class="link-icon soc"></div><div class="link-content"><h4>SOC Dashboard</h4><p>Live command center interface</p></div></a>
+                    <a href="https://grafana.iraforce.cloud/d/soc" target="_blank" class="link-card"><div class="link-icon grafana"></div><div class="link-content"><h4>SOC Metrics</h4><p>Response times and SLA tracking</p></div></a>
+                </div>
+
+                <h2 id="resources">Integration Resources</h2>
+                <div class="link-grid">
+                    <a href="https://swagger.iraforce.cloud/soc" target="_blank" class="link-card"><div class="link-icon swagger"></div><div class="link-content"><h4>SOC API Docs</h4><p>Interactive API documentation</p></div></a>
+                    <a href="https://github.com/iraforce/soc-integrations" target="_blank" class="link-card"><div class="link-icon github"></div><div class="link-content"><h4>Integration Examples</h4><p>Sample code and connectors</p></div></a>
+                    <a href="https://jira.iraforce.cloud/wiki/soc-setup" target="_blank" class="link-card"><div class="link-icon jira"></div><div class="link-content"><h4>Setup Guide</h4><p>SOC configuration walkthrough</p></div></a>
+                </div>
+
+                <div class="page-nav"><a href="guide-mobile.html" class="nav-prev"><span class="nav-label">Previous</span><span class="nav-title">← Mobile App Development</span></a><a href="changelog.html" class="nav-next"><span class="nav-label">Next</span><span class="nav-title">Changelog →</span></a></div>
+            </article>
+        </main>
+        <aside class="toc"><h4>On this page</h4><ul><li><a href="#overview">Overview</a></li><li><a href="#capabilities">Core Capabilities</a></li><li><a href="#integrations">External Integrations</a></li><li><a href="#api">SOC API Endpoints</a></li><li><a href="#webhooks">SOC Webhooks</a></li><li><a href="#monitoring">SOC Monitoring</a></li><li><a href="#resources">Integration Resources</a></li></ul></aside>
+    </div>
+    <div class="search-modal" id="search-modal"><div class="search-modal-content"><div class="search-modal-header"><svg class="search-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg><input type="text" id="modal-search-input" placeholder="Search documentation..." autocomplete="off"><kbd>ESC</kbd></div><div class="search-results" id="search-results"></div></div></div>
+    <script src="../js/main.js"></script><script src="../js/search.js"></script>
+</body>
+</html>
